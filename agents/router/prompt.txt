@@ -1,0 +1,5 @@
+Classify the intent of the following query as either 'documentation' or 'test_case':
+Query: "{query}"
+        
+If the query is asking about Robot Framework syntax, keywords, or usage, return 'documentation'.
+Otherwise, return 'test_case'.

@@ -1,0 +1,602 @@
+"Verify ${attributeName} with ${attributeValue} from ${EntityType} with ${arguments}
+    [Documentation]    This keyword is used to verify an attribute's value with a given value.
+    ...    It first fetches the value of the given attribute from DB then verifies it with the given attribute value.
+    ...    This keyword takes 4 arguments:
+    ...    1st:attributeName: the name of the attribute whose value is to be verified.
+    ...    2nd:attributeValue: the value with which the verification needs to be done.
+    ...    3rd:EntityType: the type of entity from which the attribute is to be fetched.
+    ...    4th:arguments:a string of arguments in the format with <parameterName> AS <parameterValue>.
+    ...    sample syntax:
+    ...    **Format 1:(verifying using id)**
+    ...    Verify accountBalance with 1000 from Account with id AS Acc1
+    ...    Verify identities with [{'identityType': 'IMSI', 'value': '9876543211'},{'identityType': 'E164', 'value': '9876543211'}]from Device with id AS Dev1
+    ...    Verify emails with user1@gmail.com from User with id AS User1
+    ...    Verify id with ${GroupId} from Group with id AS Group1
+    ...    Verify initialValue with 10000 from Bucket with id AS bucket1
+    ...    Verify name with ${Bundlename} from Bundle with id AS Bundle1
+    ...    Verify id with ${Id} from AggregateView with id AS AV
+    ...    Verify id with ${Id} from Charging with id AS CL_data
+    ...    Verify currentValue with 10000 from Counter with id AS Ctr
+    ...    **Format 2:(fetching using hierarchy)**
+    ...    Verify barring with true from Account with id AS Acc_subs2 AND hierarchy AS states THEN entry FOR ENTITY THEN value
+    ...    Verify id with ${SubsId} from Device with id AS Dev_test AND hierarchy AS subscriptions
+    ...    Verify bktInstId with ${bktInstId} from Device with id AS Dev123 AND hierarchy AS subscriptions FOR subs_id THEN chargingServiceInstanceList FOR CL_data THEN bucketInfoList
+    ...    Verify bktInstId with [${bktInstId1},${bktInstId2}] from Device with id AS Dev123 AND hierarchy AS subscriptions FOR subs_id THEN chargingServiceInstanceList THEN bucketInfoList
+    ...    **Format 3:(fetching using reference)**
+    ...    Verify hourOfDay with 11 from Account with device AS D1
+    ...    Verify dayOfMonth with 24from Account with group AS G1
+    ...    Verify accountBalance with 1000 from Account with id AS A1 and accountBalance AS 1000
+    ...    Verify identities with [{'identityType': 'IMSI', 'value': '9876543211'},{'identityType': 'E164', 'value': '9876543211'}]    from Device with group AS G1
+    ...    Verify identityType with ['IMSI','E164'] from Device with IMSI AS 1234567890 AND E164 AS 1234567890
+    ...    Verify id with ${DevId} from Device with owner AS User1
+    ...    Verify emails with user@nokia.com from User with id AS User1
+    ...    Verify phoneNumbers with 1234567890 from User with emails AS email@nokia.com
+    ...    Verify emails with user@nokia.com from User with phoneNumbers AS 1234567890
+    ...    Verify facebookId with userFaceBookId from User with givenName AS User1
+    ...    Verify emails with use@nokia.com from User with surname AS User1
+    ...    Verify facebookId with nokiaUserFBId from User with facebookId AS nokiaUserFBId
+    ...    Verify id with ${GroupId} from Group with name AS Group1
+    ...    Verify id with ${GroupId} from Group with devices AS Dev1",
+	
+"Get ${attributeName} from ${EntityType} with ${arguments}
+    [Documentation]    This keyword returns the value of attribute from an entity.
+    ...    This keyword takes 3 arguments:
+    ...    1st:attributeName: the name of the attribute whose value is to be fetched.
+    ...    2nd:EntityType: the type of entity from which this attribute is to be fetched.
+    ...    3rd:arguments: a string of arguments in the format with <parameterName> FOR <parameterValue> THEN <parameterName> FOR <parameterValue>.
+    ...    (FOR <parameterValue> is optional. If this is not provided and the <parameterName> is a List then all the occurrences of the <attribute> in the parameter List will be returned.)
+    ...    sample syntax:
+    ...    **Format 1:(fetching using id)**
+    ...    Get accountBalance from Account with id AS Acc1
+    ...    Get identities from Device with id AS Dev1
+    ...    Get emails from User with id AS User1
+    ...    Get all from Group with id AS Group1
+    ...    Get all from Bucket with id AS bucket1
+    ...    Get all from Bundle with id AS Bundle1
+    ...    Get all from AggregateView with id AS AV
+    ...    Get all from Charging with id AS CL_data
+    ...    Get all from Counter with id AS Ctr
+    ...    **Format 2:(fetching using hierarchy)**
+    ...    Get barring from Account with id AS Acc_subs2 AND hierarchy AS states THEN entry FOR ENTITY THEN value
+    ...    Get id from Device with id AS Dev_test AND hierarchy AS subscriptions
+    ...    Get bktInstId from Device with id AS Dev123 AND hierarchy AS subscriptions FOR subs_id THEN chargingServiceInstanceList FOR CL_data THEN bucketInfoList
+    ...    Get bktInstId from Device with id AS Dev123 AND hierarchy AS subscriptions FOR subs_id THEN chargingServiceInstanceList THEN bucketInfoList
+    ...    **Format 3:(fetching using reference)**
+    ...    Get hourOfDay from Account with device AS D1
+    ...    Get dayOfMonth from Account with group AS G1
+    ...    Get all from Account with id AS A1 and accountBalance AS 1000
+    ...    Get identities    from Device with group AS G1
+    ...    Get all from Device with IMSI AS 1234567890 AND E164 AS 1234567890
+    ...    Get states from Device with owner AS User1
+    ...    Get emails from User with id AS User1
+    ...    Get phoneNumbers from User with emails AS email@nokia.com
+    ...    Get emails from User with phoneNumbers AS 1234567890
+    ...    Get facebookId from User with givenName AS User1
+    ...    Get all from User with surname AS User1
+    ...    Get all from User with facebookId AS nokiaUserFBId
+    ...    Get traversalOrder from Group with name AS Group1
+    ...    Get lifeCycleNames from Group with devices AS Dev1",
+	
+"Set attribute ${attributeName} for ${EntityType} ${EntityId} with ${arguments}
+    [Documentation]    This keyword is used to set attribute for the given entity.
+    ...    This keyword takes 4 arguments:
+    ...    1st:attributeName:the name of the attribute that is to be set.
+    ...    2nd:EntityType:the type of entity for which the attribute is to be set.
+    ...    3rd:EntityId: the id of the entity
+    ...    4th:arguments:string of arguments in the format : with <parameterName> AS <parameterValue> AND <parameterName> AS <parameterValue>
+    ...    The type of attribute will be fetched from variables file.
+    ...    Format 1:
+    ...    Set attribute identities for Device Dev123 with identityType AS IMSI AND value AS 1234567890
+    ...    Set attribute emails for User User1 with user.email1@nokia.com AND user.email2@nokia.com
+    ...    Set attribute unitType for Bucket Bucket1 with unitTypeName AS Byte AND kindOfUnit AS VOLUME AND shortName AS B.",
+	
+"Prepare Entity Json for ${EntityType} with ${arguments}
+    [Documentation]    This function is used to create json file of an entity which will be further used in accountProfile and GroupAccountProfile.
+    ...    It also returns EntityId .
+    ...    This function takes the following arguments for different entities:
+    ...    This function takes 2 arguments :
+    ...    1st: *EntityType*: the type of entity for which json is to be created like account,device,user,group,bucket,counter,chargingServiceObjList
+    ...    2nd: *arguments*:* arguments* : string of arguments with  the syntax :  with <parameter_name> AS <parameter_value> AND <parameter_name> AS <parameter_value> .
+    ...    Sample syntax : Prepare Entity Json for Account with id AS A1 AND dayOfMonth AS 11 AND dayOfWeek AS MONDAY AND overageLimit AS 100",
+	
+"Create Entity ${EntityType} with ${arguments}
+    [Documentation]    This function is used for creating entity like account ,device ,group ,user etc. provided with a set of attribute and value as input arguments
+    ...  Consider Create Account / Create Device / Create user / Create Group as Create Entity
+    ...  This function takes 2 arguments:
+    ...  1st arg: *EntityType*: like account ,device,group,user etc.
+    ...  2nd arg: *arguments* : string of arguments with  the syntax :  with <parameter_name> AS <parameter_value> AND <parameter_name> AS <parameter_value> .
+    ...  Default values for mandatory parameters will be used if not provided in string of arguments
+    ...  eg: dayOfMonth =23 ,accountType=PRE_PAID for account
+    ...  eg: identities will be set as IMSI with a random 10 digit number for device
+    ...  eg: givenName =user id ,emails will be set for user in the format {userId}{randomStringOfLength6}@nokia.com
+    ...  eg: devices will be set for group if no other association like devices ,parent,administrator,subscriptions etc is passed in the request
+    ...  Sample Syntax : Create Entity Device with id AS D1 AND language AS ENGLISH",
+	
+"Create Profile with ${arguments}
+    [Documentation]   **For creating Profile using device**:
+    ...    account , device are required ,user may not be added if owner parameter in device is omitted
+    ...    This function takes 1 argument :  *arguments* : string of arguments with  the syntax :  with <parameter_name> AS <parameter_value> AND <parameter_name> AS <parameter_value> .
+    ...    sample syntax: Create Profile with Account AS A12 AND User AS U12 AND Device AS D12 AND Device AS D11
+    ...    **For creating profile using group**:
+    ...    account ,group are required
+    ...    device must be created prior using "Create Entity"{EntityType} with "{arguments}"".
+    ...    for eg: Create Device as D12 with id AS D12 AND allowOverage AS false AND feeOverride AS 0
+    ...    This function takes 1 argument : *arguments*: string of arguments with  the syntax :  with <parameter_name> AS <parameter_value> AND <parameter_name> AS <parameter_value> .
+    ...    sample syntax: Create Profile with Account AS A12 AND User AS U12 AND Group AS G12
+    ...    *Account must always be deleted in the end because it might be referenced in group/device subscription*
+    ...    *If mandatory parameters are not added to the request then default values will be used*
+    ...    eg: for account: dayOfMonth =23 , accountType =PRE_PAID
+    ...    for device: identities attribute will have IMSI and a random 10 digit value
+    ...    for user : email will be added with random string of length 6 with the format {userId}{randomStringOfLength6}@nokia.com
+    ...    for group : devices will be added as default parameters if no other association as devices,administrators,subscriptions,parents is added in the request",
+	
+"Delete Entity ${EntityType} with ${EntityId}
+    [Documentation]    This function is used to delete the entities created using the create Profile keyword or Create Entity keyword
+    ...    This function takes 2 arguments:
+    ...    1st  : EntityType ,eg:Device,User,Group,Account
+    ...    2nd : EntityId : the id of the entity to be deleted
+    ...    sample syntax: Delete Account with A1",
+	
+"Set LifeCycle for ${EntityType} ${EntityId} with ${arguments}
+    [Documentation]    This function is used to set the lifecycle for entities.
+    ...    For Lifecycle use Set LifeCycle For and It should use before Create Entity
+    ...    This function takes 3 arguments :
+    ...    1st : *EntityType* : the type of entity for which the lifecycle is to be added eg:account,user,group,device,bucket,counter,subscription
+    ...    2nd : *EntityId* : the id of the entity
+    ...    3rd : *arguments* : string of arguments with  the syntax :  with <parameter_name> AS <parameter_value> AND <parameter_name> AS <parameter_value> .
+    ...    eg: Set LifeCycle for Account A1 with ENTITY as ELC AND PERIOD AS PELC
+	Instructions : 1. Consider Set LifeCycle for Lifecycle
+				  2. Set LifeCycle for should be used before Create Entity",
+				  
+"Set Subscription to ${EntityType} ${EntityId} for ${BundleName} with ${arguments}
+    [Documentation]    This function is used to attach/subscribe bundle or set subscription detail while creating the entity like device/group.
+    ...    This function takes 4 arguments :
+    ...    1st : *EntityType* : the type of entity for which bundle or subscription detail is to be added , eg: device ,group.
+    ...    2nd : *EntityId* : the id of the entity
+    ...    3rd : *BundleName* : the name of the bundle
+    ...    4th : *arguments* : string to provide subscription details like alternateId,feeOverride with the following format:
+    ...    with <parameter_name> AS <parameter_value> AND <parameter_name> AS <parameter_value>
+    ...    sample syntax :
+    ...    format1:
+    ...    Set Subscription to Device D1 for B1 with alternateId AS asdg AND feeOverride AS 0 (when creating entity using profile)
+    ...    format2:
+    ...    Set Subscription to Device Dev2412_1 for service_data with account AS A123 (when creating entity)
+    ...    **points to be noted:**
+    ...    *case1:*
+    ...    If Profile is being created and bundle is to be used as it is,follow format1 (same account as in profile would be used automatically)
+    ...    *case2:*
+    ...    If device/group is being created and bundle is to be used as it is, follow format2
+    ...    *case3:*
+    ...    If modifications need to be made to bundle then follow the instructions below before using format 1 or format 2 for setting
+    ...    subscription while creating profile or while creating entity(device/group) respectively:
+    ...    ##For setting bucket:
+    ...    Set List Attribute for Bucket Bucket2 with thresholdProfileGroupIdList AS TPG_volume
+    ...    Set Object unitType for Bucket Bucket2 with unitTypeName AS KByte AND kindOfUnit AS VOLUME AND shortName AS KB
+    ...    Prepare Entity Json for Bucket with id AS Bucket2 AND initialValue AS 4567 AND currentValue AS 123 AND carryOverValue AS 12
+    ...    AND maxCarryOverValue AS 23 AND hourOfDay AS 22 AND dayOfMonth AS 11 AND name AS Bucket2 AND lifeCycleName AS Bucket_Lifecycle
+    ...    ##For setting counter:
+    ...    Set Object unitType for Counter Cust_counter1 with unitTypeName AS Byte AND kindOfUnit AS VOLUME AND shortName AS B
+    ...    Prepare Entity Json for Counter with id AS Cust_counter1 AND counterType AS USAGE AND counterScope AS ALL AND
+    ...    counterConsumptionType AS ALL AND name AS Cust_counter1
+    ...    ##For setting bundle(Use either format a/b):
+    ...    Format a:
+    ...    Set Bundle attributes for Bundle1 with buckets AS AL1 AND counters AS Cust_counter1
+    ...    Format b:
+    ...    Set ChargingServiceObjList attributes for ChLogic2-2 with globalBucketDef AS Bucket2 AND globalCounterDef AS Ctr2
+    ...    Set ChargingServiceObjList attributes for CL2-1 with globalBucketDef AS AL1 AND globalCounterDef AS Cust_counter1
+    ...    Set Bundle attributes for Bundle2 with chargingServiceObjList AS ChLogic2-2 AND chargingServiceObjList AS CL2-1
+    Instructions : 1. Consider Set Subscription to for subscribe bundle
+                  2. "Set Subscription to" should be used before Create Entity Device or Create Entity Group",
+				  
+"Set States ${StateType} for ${EntityType} ${EntityId} with ${arguments}
+    [Documentation]    This function is used to set states for device .
+    ...    This function takes 4 arguments:
+    ...    1st : *StateType*: the type of state: eg:ENTITY,PERIOD
+    ...    2nd: *EntityType*: the type of entity for which states are to be added . eg: device
+    ...    3rd : *EntityId* : the id of the entity . eg: D1
+    ...    4th : *arguments* : string of arguments with  the syntax :  with <parameter_name> AS <parameter_value> AND <parameter_name> AS <parameter_value> .
+    ...    sample syntax : Set States ENTITY for Device D1 with initial AS true AND barring AS false",
+
+"Set ${ServiceEntity} attributes for ${ServiceEntityId} with ${arguments}
+    [Documentation]    This function is used to set service entity attributes like bundle and chargingServiceObjList
+    ...    This function takes 3 arguments:
+    ...    1st: *ServiceEntity* : the service entity for which attributes are to be set .eg: bundles, chargingServiceObjList
+    ...    2nd: *ServiceEntityId* : the Id of the service entity
+    ...    3rd: *arguments* : string of arguments in the format : with <parameterName> AS <parameterValue> AND <parameterName> AS <parameterValue>
+    ...    sample syntax : Set Bundle attributes for Bundle1 with buckets AS bucket1 AND buckets AS bucket2 AND counters AS Ctr1 AND counters AS Ctr2
+    ...    sample syntax : Set ChargingServiceObjList attributes for CL1 with globalBucketDef AS AL AND globalCounterDef AS Ctr1
+    ...    sample syntax :Set Bundle attributes for Bundle2 with chargingServiceObjList AS CL AND chargingServiceObjList AS CL1",
+	
+"Delete Profile with ${arguments}
+    [Documentation]    This function is used to delete Profile on the basis of entityType ,entityId and operation to be performed.
+    ...    This function takes 1 argument :
+    ...    arguments: string of arguments in the format with <parameterName> AS <parameterValue> AND <parameterName> AS <parameterValue>
+    ...    sample syntax: Delete Profile with entityType AS ACCOUNT AND entityID AS Acc1 AND operation AS DELETE_ALL
+    ...    sample syntax:Delete Profile with entityType AS DEVICE AND IMSI AS 987654321 AND E164 AS 987654321 AND operation AS DELETE_ALL
+    ...    sample syntax: Delete Profile with entityType AS GROUP AND entityId AS Group1 AND operation AS DELETE_ALL",
+
+"Set Custom Data for ${EntityType} ${EntityId} with ${arguments}
+    [Documentation]    This function is used to set custom data for a specified entity
+    ...    Consider Set Custom data or configure custom data as Set Custom Data for and It should use before Create Entity
+    ...    It takes 3 arguments:
+    ...    1st : EntityType : the type of entity for which custom data is to be added
+    ...    2nd : EntityId : the id of the entity
+    ...    3rd: *arguments* : string of list of arguments in the format with <parameterName> AS <parameterValue> AND <parameterName>
+    ...    AS <parameterValue>
+    ...    sample syntax: Set Custom Data for Account A12 with key AS cd1_acc AND type AS STRING AND value AS acc_cust
+	Instructions : 1. Consider Set Custom data or configure custom data as Set Custom Data for
+				  2. "Set Custom Data for" should be used before Create Entity",
+
+"Set Account Balance with ${arguments}
+    [Documentation]    This function is used to set balance for account after its creation.
+    ...    Consider Set Account Balance or Balance as Set Account Balance with
+    ...    This function takes only 1 argument:
+    ...    *arguments*: string of arguments in the format with <parameterName> AS <parameterValue> AND <parameterName> AS <parameterValue>
+    ...    sample syntax : Set Account Balance with accountId AS A1 AND accountBalance AS 1000
+    ...    parameters: accountId=,accountBalance=,serviceProvider=,updateSession=0
+	Instructions : 1. Consider Set Account Balance or Balance as Set Account Balance with
+				  2. "Set Account Balance with" should be used after Create Entity",
+
+"Update ${EntityType} ${EntityId} details
+    [Documentation]    This function is used to update the entity details.
+    ...    It takes 2 arguments:
+    ...    1st:*EntityType*: The type of entity which is to be updated,eg:Account,Device,Group,User
+    ...    2nd:*EntityId*:The id of the entity.
+    ...    sample syntax: Update Account Acc1 details",
+	
+"Remove Subscription From ${EntityType} ${EntityId} with ${arguments}
+    [Documentation]    This function is used to remove subscription from given Entity
+    ...    This function takes 3 arguments:
+    ...    1st:*EntityType*:the type of entity from which the subscription is to be removed , eg: Device ,Group
+    ...    2nd:*EntityId*: the id of the entity
+    ...    3rd:*arguments*:string of arguments in the format : with <parameterName> AS <parameterValue> AND <parameterName> AS <parameterValue>
+    ...    sample syntax:
+    ...    Remove Subscription From GROUP Group1 with bundleNames AS B1
+    ...    Remove Subscription From GROUP Group1 with alternateIds AS qwerty AND alternateIds AS qwertyu1",
+
+"Update Discount with ${arguments}
+    [Documentation]    This function is used to update discount entity.
+    ...    This function takes 1 argument: 
+    ...    *arguments*:string of arguments in the format : with <parameterName> AS <parameterValue> AND <parameterName> AS <parameterValue>
+    ...    sample syntax:
+    ...    Update Discount with name AS Discount1112 AND bundleName AS service_data AND bundleFeeDiscountType AS ABSOLUTE AND bundleFeeDiscount AS 8 ",
+
+"Add Subscription with ${arguments}
+    [Documentation]
+    ...    This function is used to add Subscription to entity like Device and Group
+    ...    This function takes 2 arguments:
+    ...    *arguments* : string of list of arguments in the format with <parameterName> AS <parameterValue> AND <parameterName> AS <parameterValue>
+    ...    sample syntax :
+    ...    Add Subscription with accountId AS A123 AND entities AS Device Dev123 AND entities AS Device Dev_test AND bundle AS service_data
+    ...    Add Subscription with accountId AS A123 AND entities AS Device Dev_subs2",
+
+"Add Subscription with ${arguments}
+    [Documentation]
+    ...    This function is used to add Subscription to entity like Device and Group which has already been created.
+    ...    This function takes 1 argument:
+    ...    *arguments* : string of list of arguments in the format with <parameterName> AS <parameterValue> AND <parameterName> AS <parameterValue>
+    ...    sample syntax :
+    ...    Format1:(bundle is provided)
+    ...    Add Subscription with accountId AS A123 AND entities AS Device Dev123 AND entities AS Device Dev_test AND entities AS Group Group1 AND bundle AS service_data
+    ...    Format2:(bundle is not provided)
+    ...    Add Subscription with accountId AS A123 AND entities AS Device Dev_subs2
+    ...    **points to be noted**:
+    ...    This keyword works for the entities(device/group) that have been already created.
+    ...    Use Set Subscription Keyword if any modifications are to be made to the bundle.
+    ...    If bundle is provided in the arguments,all previously set subscriptions will be removed from entity and provided bundle will
+    ...    be attatched to all the mentioned entities.
+    ...    If bundle is not provided,already set subscriptions would be referred.",
+
+"Get value of ${attribute} from ${resp} at ${path}
+    [Documentation]    This keyword is used to get the value of an attribute from the given message.
+    ...    This Keyword takes 3 arguments:
+    ...    1st: attribute: the name of attribute whose value is to be fetched.
+    ...    2nd: resp: the message or response from which the value is to be fetched.
+    ...    3rd: path: the hierarchy at which the attribute is present.it is a string in the format <attributeName> AS <attributeValue>
+    ...    AND <attributeName> AS <attributeValue>,(AS <attributeValue> is optional)
+    ...    To get the value from root set path as rootLevel
+    ...    eg : if this is the json , [{"a":"a1","b":[{"c":"c1","d":"d1"}]},{"a":"a2","b":[{"c":"c2"}]}]
+    ...    Get value of a from ${json} at rootLevel , value returned would be ['a1', 'a2']
+    ...    Get value of c from ${json} at b , value returned would be ['c1', 'c2']
+    ...    Get value of c from ${Json} at b AS d1 , value returned would be ['c1']
+    ...    Get value of d from ${json} at b ,value returned would be ['d1']",	
+
+"Generate SessionId
+    [Documentation]    This keyword generates and returns "unique" Session-Id string, containing Origin-Host and a random string of length 10.
+    ...    This session id can be used for 4G(CCR-I/U/T),5G(N40) calls.
+    ...    sample syntax: Generate SessionId",
+
+"Trigger ${call} ${RequestType}-${RequestNumber} with ${Session-Id} for ${DeviceIdentities} with HostArgs ${HostArguments} AND ServiceArgs ${ServiceArguments}
+   [Documentation]    This keyword is used to trigger a call.
+    ...    This keyword maps to:
+    ...    1: define message for send,2: IEC REQUEST or SCUR or PS call or GY CCR  3: Client Sends Message.
+    ...    It sets the service information by default according to the call if serviceInformation is not set prior.
+    ...    (ServiceInformation AVP can be set prior using :Set Service Information AVP for ${call} call for Session-Id ${Session-Id} with ${arguments} AND Removables AS ${removables})
+    ...    Default service arguments have been set for the following calls:
+    ...
+    ...    SCUR/PS: PDP-ADDRESS,3GPP-CHARGING-CHARACTERISTICS,3GPP-SELECTION-MODE,3GPP-NSAPI,SGSN-ADDRESS,GGSN-ADDRESS,3GPP-IMSI-MCC-MNC,3GPP-SGSN-MCC-MNC,3GPP-MS-TIMEZONE,3GPP-CHARGING-ID,NODE-ID,3GPP-USER-LOCATION-INFO,
+    ...    SERVING-NODE-TYPE,3GPP-RAT-TYPE,CALLED-STATION-ID,USER-EQUIPMENT-INFO-TYPE,USER-EQUIPMENT-INFO-VALUE,QOS-CLASS-IDENTIFIER,CHANGE-CONDITION,MAX-REQUESTED-BANDWIDTH-UL,MAX-REQUESTED-BANDWIDTH-DL,GUARANTEED-BITRATE-UL,
+    ...    GUARENTEED-BITRATE-DL,PRE-EMPTION-CAPABILITY,PRE-EMPTION-VULNERABILTY,PRIORITY-LEVEL,APN-AGGREGATE-MAX-BITRATE-UL,APN-AGGREGATE-MAX-BITRATE-DL
+    ...
+    ...    IMS/VOLTE: CALLING-PARTY-ADDRESS[0],CALLING-PARTY-ADDRESS[1],CALLED-PARTY-ADDRESS,ROLE-OF-NODE,IMS-CHARGING-IDENTIFIER,USER-SESSION-ID,SIP-METHOD,EVENT,EXPIRES,
+    ...    ACCESS-NETWORK-INFORMATION,SDP-MEDIA-NAME,SDP-MEDIA-DESCRIPTION[0],SDP-MEDIA-DESCRIPTION[1],LOCAL-GW-INSERTED-INDICATION,IP-REALM-DEFAULT-INDICATION,TRANSCODER-INSERTED-INDICATION,MEDIA-INITIATOR-FLAG,MEDIA-INITIATOR-PARTY,
+    ...    3GPP-CHARGING-ID,ACCESS-NETWORK-CHARGING-IDENTIFIER-VALUE,SDP-TYPE,SIP-REQUEST-TIMESTAMP,SIP-RESPONSE-TIMESTAMP,SIP-REQUEST-TIMESTAMP-FRACTION,SIP-RESPONSE-TIMESTAMP-FRACTION,ORIGINATING-IOI,TERMINATING-IOI,APPLICATION-SERVER,
+    ...    APPLICATION-PROVIDED-CALLED-PARTY-ADDRESS,TRANSIT-IOI-LIST,OUTGOING-SESSION-ID,REQUESTED-PARTY-ADDRESS,NUMBER-PORTABILITY-ROUTING-INFORMATION,CARRIER-SELECT-ROUTING-INFORMATION,SERVED-PARTY-IP-ADDRESSS,
+    ...    INCOMING-TRUNK-GROUP-ID,OUTGOING-TRUNK-GROUP-ID,BEARER-SERVICE,SERVICE-SPECIFIC-DATA,SERVICE-SPECIFIC-TYPE,IMS-COMMUNICATION-SERVICE-IDENTIFIER,IMS-APPLICATIONREFERENCE-IDENTIFIER,ONLINE-CHARGING-FLAG,SDP-SESSION-DESCRIPTION,
+    ...    ALTERNATE-CHARGED-PARTY-ADDRESS,SESSION-PRIORITY,MANDATORY-CAPABILITY,OPTIONAL-CAPABILITY,SERVER-NAME,FROM-ADDRESS,CONTENT-TYPE,CONTENT-LENGTH,CONTENT-DISPOSITION,ORIGINATOR,SESSION-DIRECTION,NNI-TYPE,NEIGHBOUR-NODE-ADDRESS,
+    ...    INITIAL-IMS-CHARGING-IDENTIFIER,ACCOUNT-EXPIRATION,TARIFF-XML,CALLED-ASSERTED-IDENTITY,SDP-OFFER-TIMESTAMP
+    ...
+    ...    SMS/MMS: CLIENT-ADDRESS,ORIGINATOR-SCCP-ADDRESS,INTERFACE-ID,INTERFACE-PORT,INTERFACE-TYPE,SMSC-ADDRESS,ADDRESS-TYPE,ADDRESS-DATA,DOMAIN-NAME,RECIPIENT-SCCP-ADDRESS,SM-PROTOCOL ID
+    ...
+    ...    It also sets the MSCC for SCUR if they are not set prior.
+    ...    The keyword takes 9 arguments:
+    ...    1st: call: the call which needs to be triggered , eg: PS,SMS,IMS,VoLTe,MMS,SCUR.
+    ...    2nd: RequestType: the type of request, eg: Initial,Update,Terminate,EVENT
+    ...    3rd: RequestNumber: the CC-Request-Number ,eg:Initial-0, Update-1,Update-2,Terminate-3
+    ...    4th: Session-Id: the id of the session for which the call is to be triggered.
+    ...    5th: DeviceIdentities: the id/identities of the device for which the call is to be run
+    ...    6th: HostArgs: a string of arguments that need to be set for the scur call in the format <parameterName> AS <parameterValue> AND <parameterName> AS <parameterValue>.
+    ...    (HostArgs include Origin-Host,Origin-Realm,Destination-Realm(parameters other than identities used in IECRequestForSCUR))
+    ...    (The default values of the parameters are referenced from variables.yaml)
+    ...    7th: ServiceArgs: a string of serviceArguments in the format <parameterName> AS <parameterValue> AND <parameterName> AS <parameteValue>(Service-Identifier and/or Rating-Group should be provided.)
+    ...    Rating-Group/Service-Identifier must be set in ServiceArgs if RSU/USU are provided in ServiceArgs.
+    ...    If Avp have been set before this keyword ,they need to be mentioned in ServiceArgs
+    ...    sample syntax:
+    ...    format1:
+    ...    Trigger PS Initial-0 with ${Session-Id}1 for id AS Device12 with Call-Args Origin-Host AS ${GY_ORIGIN_HOST} AND Service-Args Service-Identifier AS 1000 AND Requested-Service-Unit AS 10
+    ...    format2:
+    ...    Set MSCC-0 for PS call for ${Session-Id}3 with Requested-Service-Unit AS 1000 AND Service-Identifier AS 0
+    ...    Set MSCC-1 for PS call for ${Session-Id}3 with Service-Identifier AS 1000 AND Requested-Service-Unit AS 1000
+    ...    Trigger PS Update-1 with ${Session-Id}1 for IMSI AS 12345678990 AND E164 AS 1234567890 with Call-Args Origin-Host AS ${GY_ORIGIN_HOST} AND Service-Args MSCC AS MSCC[0] AND MSCC AS MSCC[1]
+    ...    format3(RSU not given,default would be used):
+    ...    Trigger PS Terminate-3 with ${Session-Id}1 for NAI AS 12345677778 AND SIP_URI AS sip:+911234567890@ims.net with Call-Args default AND Service-Args Service-Identifer AS 0 AND Used-Service-Unit AS 10
+    ...    Format4(Grouped Avps Set)
+    ...    Set Service-Identifier for ${Session-Id}5 with value 10 AND flags vid AS 0 AND vendor_specific AS 1 AND mandatory AS 1
+    ...    Set Rating-Group for ${Session-Id}5 with value 20 AND flags mandatory AS 1
+    ...    Set CC-Time for ${Session-Id}5 with value 1000 AND flags mandatory AS 1
+    ...    Set Tariff-Change-Usage for ${Session-Id}5 with value 0 AND flags mandatory AS 1
+    ...    Set Used-Service-Unit for ${Session-id}5 AS Grouped-AVP-0 with mandatory AS 1 AND subAvp AS CC-Time AS 1000 AND Tariff-Change-Usage AS 0
+    ...    Set CC-Time for ${Session-Id}5 with value 1000 AND flags mandatory AS 1
+    ...    Set Tariff-Change-Usage for ${Session-Id}5 with value 1 AND flags mandatory AS 1
+    ...    Set Used-Service-Unit for ${Session-id}5 AS Grouped-AVP-1 with mandatory AS 1 AND subAvp AS CC-Time AS 1000 AND Tariff-Change-Usage AS 1
+    ...    Set CC-Time for ${Session-Id}5 with value 1000 AND flags mandatory AS 1
+    ...    Set Requested-Service-Unit for ${Session-Id}5 AS Grouped-AVP-0 with mandatory AS 1 AND subAvp AS CC-Time AS 1000
+    ...    Set Multiple-Services-Credit-Control for ${Session-Id}5 AS Grouped-AVP-0 with mandatory AS 1 AND subAvp AS Rating-Group AS 20 AND Service-Identifier AS 10 AND Requested-Service-Unit AS Requested-Service-Unit[0] AND Used-Service-Unit AS Used-Service-Unit[0] AND Used-Service-Unit AS Used-Service-Unit[1]
+    ...    Trigger VoLTe Update-1 with ${Session-Id}5 for NAI AS 9099${tcId} AND SIP_URI AS sip:+17999${tcId}@ims.net with Call-Args Origin-Host AS ${GY_ORIGIN_HOST} AND Service-Args Multiple-Services-Credit-Control AS Multiple-Services-Credit-Control[0]
+    Instructions : 1. Gy CCR-I as PS Initial-0
+                   2. Gy CCR-U as PS Update-1
+                   3. Gy CCR-T as PS Terminate-2  ",
+
+"Set AVPs to ${action} call for ${Session-Id} with ${arguments}
+    [Documentation]    This keyword is used to set or add AVPs like Result Code,CC-Request-Number etc.to verify avp in the CCA Response and to set the avp in the CCR Request.
+    ...    This keyword takes 3 arguments:
+    ...    1st: action: set verify if avp is to be set for verifying the call else set trigger if call is to be triggered.
+    ...    2nd:Session-Id : the session-id for which these avp have to be set.
+    ...    3rd:arguments:string of arguments in the format with <avpName> AS <avpValue> AND <avpName> AS <avpValue>
+    ...    sample for verification in CCA Response:
+    ...    Set AVPs to verify call for ${Session-Id} with Result-Code AS 2001 AND CC-Request-Number AS 1",
+
+"Set Service Information AVP for ${call} call for Session-Id ${Session-Id} with ${arguments} AND Removables AS ${Removables}
+    [Documentation]    This keyword is used to add service-Information AVP to the request.
+    ...    This keyword takes 4 arguments:
+    ...    1st: call: call for which the service information is to be set ,eg:SMS,PS,IMS,MMS,VoLTe
+    ...    2nd: Session-Id: The id of the session for which the call is being run (Can be set using Generate Session-Id Keyword)
+    ...    3rd: arguments:string of avps whose values need to be changed in the format with <avpName> AS <avpValue>
+    ...    AND <avpName> AS <avpValue> (default values will be referred from call_variables file)
+    ...    4th: Removables: the list of AVPs that need to be removed in the format <avp1> AND <avp2>
+    ...    Default service arguments have been set for the following calls:
+    ...
+    ...    SCUR/PS: PDP-ADDRESS,3GPP-CHARGING-CHARACTERISTICS,3GPP-SELECTION-MODE,3GPP-NSAPI,SGSN-ADDRESS,GGSN-ADDRESS,3GPP-IMSI-MCC-MNC,3GPP-SGSN-MCC-MNC,3GPP-MS-TIMEZONE,3GPP-CHARGING-ID,NODE-ID,3GPP-USER-LOCATION-INFO,
+    ...    SERVING-NODE-TYPE,3GPP-RAT-TYPE,CALLED-STATION-ID,USER-EQUIPMENT-INFO-TYPE,USER-EQUIPMENT-INFO-VALUE,QOS-CLASS-IDENTIFIER,CHANGE-CONDITION,MAX-REQUESTED-BANDWIDTH-UL,MAX-REQUESTED-BANDWIDTH-DL,GUARANTEED-BITRATE-UL,
+    ...    GUARENTEED-BITRATE-DL,PRE-EMPTION-CAPABILITY,PRE-EMPTION-VULNERABILTY,PRIORITY-LEVEL,APN-AGGREGATE-MAX-BITRATE-UL,APN-AGGREGATE-MAX-BITRATE-DL
+    ...
+    ...    IMS/VOLTE: CALLING-PARTY-ADDRESS[0],CALLING-PARTY-ADDRESS[1],CALLED-PARTY-ADDRESS,ROLE-OF-NODE,IMS-CHARGING-IDENTIFIER,USER-SESSION-ID,SIP-METHOD,EVENT,EXPIRES,
+    ...    ACCESS-NETWORK-INFORMATION,SDP-MEDIA-NAME,SDP-MEDIA-DESCRIPTION[0],SDP-MEDIA-DESCRIPTION[1],LOCAL-GW-INSERTED-INDICATION,IP-REALM-DEFAULT-INDICATION,TRANSCODER-INSERTED-INDICATION,MEDIA-INITIATOR-FLAG,MEDIA-INITIATOR-PARTY,
+    ...    3GPP-CHARGING-ID,ACCESS-NETWORK-CHARGING-IDENTIFIER-VALUE,SDP-TYPE,SIP-REQUEST-TIMESTAMP,SIP-RESPONSE-TIMESTAMP,SIP-REQUEST-TIMESTAMP-FRACTION,SIP-RESPONSE-TIMESTAMP-FRACTION,ORIGINATING-IOI,TERMINATING-IOI,APPLICATION-SERVER,
+    ...    APPLICATION-PROVIDED-CALLED-PARTY-ADDRESS,TRANSIT-IOI-LIST,OUTGOING-SESSION-ID,REQUESTED-PARTY-ADDRESS,NUMBER-PORTABILITY-ROUTING-INFORMATION,CARRIER-SELECT-ROUTING-INFORMATION,SERVED-PARTY-IP-ADDRESSS,
+    ...    INCOMING-TRUNK-GROUP-ID,OUTGOING-TRUNK-GROUP-ID,BEARER-SERVICE,SERVICE-SPECIFIC-DATA,SERVICE-SPECIFIC-TYPE,IMS-COMMUNICATION-SERVICE-IDENTIFIER,IMS-APPLICATIONREFERENCE-IDENTIFIER,ONLINE-CHARGING-FLAG,SDP-SESSION-DESCRIPTION,
+    ...    ALTERNATE-CHARGED-PARTY-ADDRESS,SESSION-PRIORITY,MANDATORY-CAPABILITY,OPTIONAL-CAPABILITY,SERVER-NAME,FROM-ADDRESS,CONTENT-TYPE,CONTENT-LENGTH,CONTENT-DISPOSITION,ORIGINATOR,SESSION-DIRECTION,NNI-TYPE,NEIGHBOUR-NODE-ADDRESS,
+    ...    INITIAL-IMS-CHARGING-IDENTIFIER,ACCOUNT-EXPIRATION,TARIFF-XML,CALLED-ASSERTED-IDENTITY,SDP-OFFER-TIMESTAMP
+    ...
+    ...    SMS/MMS: CLIENT-ADDRESS,ORIGINATOR-SCCP-ADDRESS,INTERFACE-ID,INTERFACE-PORT,INTERFACE-TYPE,SMSC-ADDRESS,ADDRESS-TYPE,ADDRESS-DATA,DOMAIN-NAME,RECIPIENT-SCCP-ADDRESS,SM-PROTOCOL ID
+    ...    sample syntax:
+    ...    format 1:
+    ...    Set Service Information AVP for PS call for Session-Id {Session-Id} with SGSN-Address AS 192.168.206.145 AND
+    ...    PDP-Address AS 94.21.1.1 AND Removables AS PDP-Address AND 3GPP-Selection-Mode
+    ...    format 2:
+    ...    Set Service Information AVP for PS call for Session-Id {Session-Id} with defaults AND Removables AS None",	
+	
+"Set to ${action} MSCC-${noOfTimes} of ${call} call for ${Session-Id} with ${arguments}
+	 [Documentation]    This function is used to add or set MSCC (grouped avp) to the CCR request and also to verify MSCC (grouped avp) in the CCA Response.
+	...    This keyword maps to MSCCForSCUR.
+	...    This keyword takes 5 arguments:
+	...    1st: action: set verify if avp is to be set for verifying the call else set trigger if call is to be triggered.
+	...    2nd: noOfTimes:the number of times MSCC AVP is to be added. eg:MSCC[0],MSCC[1].
+	...    3rd: call: the type of call for which the MSCC is being added.eg:IMS,SMS,PS.
+	...    4th: Session-Id : the session-id for which the call is to be run
+	...    5th: arguments:string of arguments in the format with <avpName> AS <avpValue> AND <avpName> AS <avpValue>
+	...    If unitType is not provided with RSU eg: Requested-Service-Unit AS 20 , default values would be used for the unitTypes:
+	...    eg:CC-Total-Octets :PS call
+	...    CC-Service-Specific-Units : SMS/MMS call
+	...    CC-Time :IMS/VoLTE call
+	...    To add the unitType specifically follow syntax: Requested-Service-Unit(CC-Input-Octets) AS 20
+	...    sample syntax:
+	...    Set to trigger MSCC-0 of PS call with Service-Identifier AS 0 AND Used-Service-Unit(CC-Total-Octets) AS 20 AND Requested-Service-Unit AS 20
+	...    Set to verify MSCC-0 PS call with Service-Identifier AS 0 AND Granted-Service-Unit AS 20 AND Result-Code AS 2001
+,
+	
+"Verify ${call} ${RequestType}-${RequestNumber} for ${Session-Id} with Result-Code ${Result-Code} with CallArgs ${CallArgs} AND ServiceArgs ${ServiceArgs}
+    [Documentation]    This keyword is used to verify the call.
+    ...    This keyword takes 7 arguments:
+    ...    1st: call: the call which is to be run , rg: PS,IMS,SMS etc.
+    ...    2nd: RequestType: the type of call ,eg:Initial,Update,Terminate.
+    ...    3rd:RequestNumber: CC-Request-Number, eg: Initial-0,Update-1,Terminate-2
+    ...    4th:Session-Id: the Session-id for which the call is to be run.
+    ...    5th:Result-Code: the Result-Code that is to be verified.
+    ...    6th:CallArgs: the arguments to be sent in Define Message For Receive.
+    ...    7th: ServiceArgs: the MSCC with which the call is to be verified.",
+	
+"Set ${AVPName} to ${action} call for ${Session-Id} with value ${avp_val} AND flags ${flags}
+    [Documentation]    This keyword is used to set the AVP for adding later to the parent grouped AVPs or for direct use in Trigger /Verify call keyword.
+    ...    This keyword takes 5 arguments:
+    ...    1st: AVPName: the name of the child-AVP.
+    ...    2nd: action: set verify if avp is to be set for verifying the call else set trigger if call is to be triggered.
+    ...    3rd: Session-Id: the sessionId for which the avps are to be set.
+    ...    4th: avp_val: the value of the AVP.
+    ...    5th: flags: the flags to be set like vid,vendor_specific,mandatory,protected.(by default all are set to 0).use format <flagName> AS <flagValue> AND <flagName> AS <flagValue>.
+    ...    sample syntax:
+    ...    Set Tariff-Change-Usage to trigger call for ${Session-Id} with value 1 AND flags mandatory AS 1 AND vid AS 10415 AND vendor_specific AS 1
+    ...    Set CC-Total-Octets to trigger call for ${Session-Id} with value AS 100 AND flags mandatory AS 1",
+	
+"Set ${parentAVPName} to ${action} call for ${Session-Id} AS Grouped-AVP-${noOfTimes} with ${flags} AND subAvp AS ${childAVPs}
+    [Documentation]    This keyword is used to set the parent Grouped Avp.
+    ...    This function takes 6 values:
+    ...    1st:parentAVPName: the name of the parentAvp.
+    ...    2nd:action: set verify if avp is to be set for verifying the call else set trigger if call is to be triggered.
+    ...    3rd:Session-Id: the session-id for which this avp is set
+    ...    4th:noOfTimes: the frequency of the avp's occurence. eg:structname=avpName[noOfTimes]
+    ...    5th:flags: the flags to be set for parentAVP like vid,vendor_specific,mandatory,protected.(by default all are set to 0).use format <flagName> AS <flagValue> AND <flagName> AS <flagValue>.
+    ...    6th: childAVPs: the list of childAVPs in the format <childAVPName> AS <childAvpValue> AND <childAVPName> AS <childAVPValue>. (All these childAVPs must be set prior.)
+    ...    sample syntax:
+    ...    Set Policy-Counter-Status-Report to trigger call for ${Session-Id}AS Grouped-AVP-0 with vid AS 10415 AND vendor_specific AS 1 AND mandatory AS 1 AND subAvp AS Policy-Counter-Identifier AS VPC1 AND Policy-Counter-Status AS LOW
+    ...    Set Used-Service-Unit to trigger call for ${Session-Id} AS Grouped-AVP-0 with mandatory AS 1 AND subAvp AS CC-Total-Octets AS 5 AND Tariff-Change-Usage AS 0
+    ...    Set Multiple-Services-Credit-Control to trigger call for ${Session-Id} AS Grouped-AVP-0 with mandatory AS 1 AND subAvp AS Rating-Group AS 20 AND Service-Identifier AS 10 AND Requested-Service-Unit AS Requested-Service-Unit[0]
+    ...    AND Used-Service-Unit AS Used-Service-Unit[0] AND Used-Service-Unit AS Used-Service-Unit[1] AND Used-Service-Unit AS Used-Service-Unit[2]",
+
+"For ${Session-Id} Remove CallArgs ${Call-Args}
+    [Documentation]    This function creates a list of all the avps that are to be excluded from being added in the trigger call keyword.
+    ...    If this keyword is not used then all the avps would be added by default.
+    ...    This keyword takes 2 arguments:
+    ...    1st: Session-Id: the id of the session for which the call-args are to be removed.
+    ...    2nd: Call-Args: the list of args that need to be removed.
+    ...    sample syntax:
+    ...    For ${Session-Id} Remove Call-Args Requested-Action AND Multiple-Services-Indicator AND Subscriber-Id",
+	
+
+	
+
+
+*** Test Cases ***
+Create Account with balance
+   Create Entity Account with id AS ${Account_Id}
+   Set Account Balance with accountId AS ${Account_Id} AND accountBalance AS 1000
+
+Create Device with subscriptions and identities and aggregateView
+   Set attribute aggregateViewIdList for Device ${Device_Id} with AV
+   Set attribute identities for Device ${Device_Id} with identityType AS IMSI AND value AS 9999${tcId}
+   Set attribute identities for Device ${Device_Id} with identityType AS E164 AND value AS 0999${tcId}
+   Set attribute identities for Device ${Device_Id} with identityType AS NAI AND value AS 9099${tcId}
+   Set attribute identities for Device ${Device_Id} with identityType AS SIP_URI AND value AS sip:+17999${tcId}@ims.net
+   Set Subscription to Device ${Device_Id} for ${DataBundle} with account AS ${Account_Id}
+   Set Subscription to Device ${Device_Id} for ${TimeBundle} with account AS ${Account_Id}
+   Set Subscription to Device ${Device_Id} for ${UnitBundle} with account AS ${Account_Id}
+   Create Entity Device with id AS ${Device_Id} AND notificationProfile AS defaultNotificationProfile
+   ${list}   Create list   DataBucket   UnitBucket   VoiceBucket
+   Verify bucketDefId with ${list} from Device with id AS ${Device_Id} AND hierarchy AS bucketInstanceList
+
+Create Profile using Group
+    Create Profile with Account AS ${Account_Id} AND Group AS ${Group_Id} AND meName AS ${ME_NAME}
+
+Add Subscription/Bundle to Group
+    Add Subscription with bundle AS ${timeBundle} AND accountId AS ${Account_Id} AND entities AS Group ${Group_Id}
+    Add Subscription with bundle AS ${unitBundle} AND accountId AS ${Account_Id} AND entities AS Group ${Group_Id}
+
+
+Generate Session-Id
+   ${Session-Id}   Generate SessionId
+   Set Suite Variable   ${Session-Id}
+
+IMS (Format 1: Device Id used RSU/GSU/USU provided)
+   Verify currentValue with 100000 from Device with id AS ${Device_Id} AND hierarchy AS bucketInstanceList FOR VoiceBucket
+   Trigger IMS Initial-0 with ${Session-Id}1 for id AS ${Device_Id} with HostArgs Origin-Host AS ${GY_ORIGIN_HOST} AND ServiceArgs Requested-Service-Unit AS 1000 AND Rating-Group AS 10
+   Verify IMS Initial-0 for ${Session-Id} with Result-Code 2001 with CallArgs msg AS GY CCA AND ServiceArgs Granted-Service-Unit AS 1000 AND Rating-Group AS 10
+   Trigger IMS Update-1 with ${Session-Id}1 for id AS ${Device_Id} with HostArgs Origin-Host AS ${GY_ORIGIN_HOST} AND ServiceArgs Requested-Service-Unit AS 1000 AND Rating-Group AS 10 AND Used-Service-Unit AS 100
+   Verify IMS Update-1 for ${Session-Id} with Result-Code 2001 with CallArgs msg AS GY CCA AND ServiceArgs Granted-Service-Unit AS 1000 AND Rating-Group AS 10
+   Trigger IMS Terminate-2 with ${Session-Id}1 for id AS ${Device_Id} with HostArgs Origin-Host AS ${GY_ORIGIN_HOST} AND ServiceArgs Rating-Group AS 10 AND Used-Service-Unit AS 100
+   Verify IMS Terminate-2 for ${Session-Id} with Result-Code 2001 with CallArgs msg AS GY CCA AND ServiceArgs Rating-Group AS 10
+   Verify currentValue with 99900 from Device with id AS ${Device_Id} AND hierarchy AS bucketInstanceList FOR VoiceBucket
+   Verify id with ${Device_Id} from Device with id AS ${Device_Id}
+   Verify id with ${Device_Id} from Device with IMSI AS 9999${tcId}
+
+
+
+PS/SCUR/GY-CCR (Format 2: IMSI & E164 used , MSCC Set,service-info set by user)
+   Verify currentValue with 100000 from Device with id AS ${Device_Id} AND hierarchy AS bucketInstanceList FOR DataBucket
+   Set Service Information AVP for PS call for Session-Id ${Session-Id}3 with defaults AND Removables AS None
+   Set to trigger MSCC-0 of PS call for ${Session-Id}3 with Requested-Service-Unit AS 1000 AND Service-Identifier AS 0
+   Set to trigger MSCC-1 of PS call for ${Session-Id}3 with Service-Identifier AS 1000 AND Requested-Service-Unit AS 1000
+   Trigger PS Initial-0 with ${Session-Id}3 for IMSI AS 9999${tcId} AND E164 AS 0999${tcId} with HostArgs Origin-Realm AS ${GY_ORIGIN_REALM} AND ServiceArgs MSCC AS MSCC[0] AND MSCC AS MSCC[1]
+   Set to verify MSCC-0 of PS call for ${Session-Id}3 with Service-Identifier AS 0 AND Granted-Service-Unit AS 1000 AND Result-Code AS 2001
+   Set to verify MSCC-1 of PS call for ${Session-Id}3 with Service-Identifier AS 1000 AND Granted-Service-Unit AS 1000 AND Result-Code AS 2001
+   Verify PS Initial-0 for ${Session-Id}3 with Result-Code 2001 with CallArgs msg AS GY CCA AND ServiceArgs MSCC AS MSCC[0] AND MSCC AS MSCC[1]
+   Set to trigger MSCC-0 of PS call for ${Session-Id}3 with Requested-Service-Unit AS 1000 AND Service-Identifier AS 0 AND Used-Service-Unit AS 1000
+   Set to trigger MSCC-1 of PS call for ${Session-Id}3 with Service-Identifier AS 1000 AND Requested-Service-Unit AS 1000 AND Used-Service-Unit AS 1000
+   Trigger PS Update-1 with ${Session-Id}3 for IMSI AS 9999${tcId} AND E164 AS 0999${tcId} with HostArgs Origin-Realm AS ${GY_ORIGIN_REALM} AND ServiceArgs MSCC AS MSCC[0] AND MSCC AS MSCC[1]
+   Set to verify MSCC-0 of PS call for ${Session-Id}3 with Service-Identifier AS 0 AND Granted-Service-Unit AS 1000 AND Result-Code AS 2001
+   Set to verify MSCC-1 of PS call for ${Session-Id}3 with Service-Identifier AS 1000 AND Granted-Service-Unit AS 1000 AND Result-Code AS 2001
+   Verify PS Update-1 for ${Session-Id}3 with Result-Code 2001 with CallArgs msg AS GY CCA AND ServiceArgs MSCC AS MSCC[0] AND MSCC AS MSCC[1]
+   Set to trigger MSCC-0 of PS call for ${Session-Id}3 with Service-Identifier AS 0 AND Used-Service-Unit AS 1000
+   Set to trigger MSCC-1 of PS call for ${Session-Id}3 with Service-Identifier AS 1000 AND Used-Service-Unit AS 1000
+   Trigger PS Terminate-2 with ${Session-Id}3 for IMSI AS 9999${tcId} AND E164 AS 0999${tcId} with HostArgs Origin-Realm AS ${GY_ORIGIN_REALM} AND ServiceArgs MSCC AS MSCC[0] AND MSCC AS MSCC[1]
+   Set to verify MSCC-0 of PS call for ${Session-Id}3 with Service-Identifier AS 0 AND Result-Code AS 2001
+   Set to verify MSCC-1 of PS call for ${Session-Id}3 with Service-Identifier AS 1000 AND Result-Code AS 2001
+   Verify PS Terminate-2 for ${Session-Id}3 with Result-Code 2001 with CallArgs msg AS GY CCA AND ServiceArgs MSCC AS MSCC[0] AND MSCC AS MSCC[1]
+   Verify currentValue with 96000 from Device with id AS ${Device_Id} AND hierarchy AS bucketInstanceList FOR DataBucket
+
+
+
+VoLTe(Format 3: NAI/SIP_URI used,set grouped avps)
+   Verify currentValue with 98900 from Device with id AS ${Device_Id} AND hierarchy AS bucketInstanceList FOR VoiceBucket
+   Set Service Information AVP for PS call for Session-Id ${Session-Id}5 with defaults AND Removables AS None
+   Set Service Information AVP for VoLTe call for Session-Id ${Session-Id}5 with Role-Of-Node AS 0 AND Removables AS None
+   Trigger VoLTe Initial-0 with ${Session-Id}5 for NAI AS 9099${tcId} AND SIP_URI AS sip:+17999${tcId}@ims.net with HostArgs Origin-Host AS ${GY_ORIGIN_HOST} AND ServiceArgs Requested-Service-Unit AS 1000 AND Service-Identifier AS 10 AND Rating-Group AS 20
+   Verify VoLTe Initial-0 for ${Session-Id}5 with Result-Code 2001 with CallArgs msg AS GY CCA AND ServiceArgs Granted-Service-Unit AS 1000 AND Rating-Group AS 20 AND Service-Identifier AS 10
+   Set Service-Identifier to trigger call for ${Session-Id}5 with value 10 AND flags vid AS 0 AND vendor_specific AS 1 AND mandatory AS 1
+   Set Rating-Group to trigger call for ${Session-Id}5 with value 20 AND flags mandatory AS 1
+   Set CC-Time to trigger call for ${Session-Id}5 with value 1000 AND flags mandatory AS 1
+   Set Tariff-Change-Usage to trigger call for ${Session-Id}5 with value 0 AND flags mandatory AS 1
+   Set Used-Service-Unit to trigger call for ${Session-id}5 AS Grouped-AVP-0 with mandatory AS 1 AND subAvp AS CC-Time AS 1000 AND Tariff-Change-Usage AS 0
+   Set CC-Time to trigger call for ${Session-Id}5 with value 1000 AND flags mandatory AS 1
+   Set Tariff-Change-Usage to trigger call for ${Session-Id}5 with value 1 AND flags mandatory AS 1
+   Set Used-Service-Unit to trigger call for ${Session-id}5 AS Grouped-AVP-1 with mandatory AS 1 AND subAvp AS CC-Time AS 1000 AND Tariff-Change-Usage AS 1
+   Set CC-Time to trigger call for ${Session-Id}5 with value 1000 AND flags mandatory AS 1
+   Set Tariff-Change-Usage to trigger call for ${Session-Id}5 with value 2 AND flags mandatory AS 1
+   Set Used-Service-Unit to trigger call for ${Session-id}5 AS Grouped-AVP-2 with mandatory AS 1 AND subAvp AS CC-Time AS 1000 AND Tariff-Change-Usage AS 2
+   Set CC-Time to trigger call for ${Session-Id}5 with value 1000 AND flags mandatory AS 1
+   Set Requested-Service-Unit to trigger call for ${Session-Id}5 AS Grouped-AVP-0 with mandatory AS 1 AND subAvp AS CC-Time AS 1000
+   Set Multiple-Services-Credit-Control to trigger call for ${Session-Id}5 AS Grouped-AVP-0 with mandatory AS 1 AND subAvp AS Rating-Group AS 20 AND Service-Identifier AS 10 AND Requested-Service-Unit AS Requested-Service-Unit[0] AND Used-Service-Unit AS Used-Service-Unit[0] AND Used-Service-Unit AS Used-Service-Unit[1] AND Used-Service-Unit AS Used-Service-Unit[2]
+   Trigger VoLTe Update-1 with ${Session-Id}5 for NAI AS 9099${tcId} AND SIP_URI AS sip:+17999${tcId}@ims.net with HostArgs Origin-Host AS ${GY_ORIGIN_HOST} AND ServiceArgs Multiple-Services-Credit-Control AS Multiple-Services-Credit-Control[0]
+   Verify VoLTe Update-1 for ${Session-Id}5 with Result-Code 2001 with CallArgs msg AS GY CCA AND ServiceArgs Granted-Service-Unit AS 1000 AND Rating-Group AS 20 AND Service-Identifier AS 10
+   Trigger VoLTe Terminate-2 with ${Session-Id}5 for NAI AS 9099${tcId} AND SIP_URI AS sip:+17999${tcId}@ims.net with HostArgs Origin-Host AS ${GY_ORIGIN_HOST} AND ServiceArgs Rating-Group AS 20 AND Service-Identifier AS 10 AND Used-Service-Unit AS 1000
+   Verify VoLTe Terminate-2 for ${Session-Id}5 with Result-Code 2001 with CallArgs msg AS GY CCA AND ServiceArgs Rating-Group AS 20 AND Service-Identifier AS 10
+   Verify currentValue with 97900 from Device with id AS ${Device_Id} AND hierarchy AS bucketInstanceList FOR VoiceBucket
+
+
+MMS(Format 4:some call args removed)
+   Verify currentValue with 100000 from Device with id AS ${Device_Id} AND hierarchy AS bucketInstanceList FOR UnitBucket
+   For ${Session-Id}7 Remove CallArgs Requested-Action AND Multiple-Services-Indicator AND Origin-State-Id
+   Trigger MMS Initial-0 with ${Session-Id}7 for id AS ${Device_Id} with HostArgs Origin-Host AS ${GY_ORIGIN_HOST} AND ServiceArgs Rating-Group AS 0 AND Requested-Service-Unit AS 1000
+   Verify MMS Initial-0 for ${Session-Id}7 with Result-Code 2001 with CallArgs msg AS GY CCA AND ServiceArgs Rating-Group AS 0 AND Granted-Service-Units AS 1000
+   Trigger MMS Terminate-2 with ${Session-Id}7 for id AS ${Device_Id} with HostArgs Origin-Host AS ${GY_ORIGIN_HOST} AND ServiceArgs Rating-Group AS 0 AND Used-Service-Unit AS 1000
+   Verify MMS Terminate-2 for ${Session-Id}7 with Result-Code 2001 with CallArgs msg AS GY CCA AND ServiceArgs Rating-Group AS 0
+   Verify currentValue with 99000 from Device with id AS ${Device_Id} AND hierarchy AS bucketInstanceList FOR UnitBucket
+
+
+SMS(Format 5: defaults)
+   Verify currentValue with 98000 from Device with id AS ${Device_Id} AND hierarchy AS bucketInstanceList FOR UnitBucket
+   For ${Session-Id}9 Remove CallArgs Origin-State-Id AND Multiple-Services-Indicator AND Requested-Action
+   Trigger SMS Initial-0 with ${Session-Id}9 for E164 AS 0999${tcId} with HostArgs default AND ServiceArgs Service-Identifier AS 0
+   Verify SMS Initial-0 for ${Session-Id}9 with Result-Code 2001 with CallArgs msg AS GY CCA AND ServiceArgs Service-Identifier AS 0
+   Trigger SMS Terminate-1 with ${Session-Id}9 for E164 AS 0999${tcId} with HostArgs default AND ServiceArgs Service-Identifier AS 0 AND Used-Service-Unit AS 1000
+   Verify SMS Terminate-1 for ${Session-Id}9 with Result-Code 2001 with CallArgs msg AS GY CCA AND ServiceArgs Service-Identifier AS 0
+   Verify currentValue with 97000 from Device with id AS ${Device_Id} AND hierarchy AS bucketInstanceList FOR UnitBucket
+
+Direct- Debit
+   Verify currentValue with 95900 from Device with id AS ${Device_Id} AND hierarchy AS bucketInstanceList FOR VoiceBucket
+   Trigger IMS Event-0 with ${Session-Id} for id AS ${Device_Id} with HostArgs default AND ServiceArgs Requested-Service-Unit AS 200 AND Rating-Group AS 1
+   Verify IMS Event-0 for ${Session-Id} with Result-Code 2001 with CallArgs msg AS GY CCA AND ServiceArgs Rating-Group AS 1
+   Verify currentValue with 95700 from Device with id AS ${Device_Id} AND hierarchy AS bucketInstanceList FOR VoiceBucket
+
+Delete Entity
+   Delete Entity Device with ${Device_Id}
+   Delete Entity Account with ${Account_Id}
